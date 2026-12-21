@@ -1,0 +1,130 @@
+[
+  {
+    "id": "OS 06",
+    "numero": 6,
+    "status": "em_andamento",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-18",
+    "hora_abertura": "15:49",
+    "solicitante": "Josué",
+    "aberta_por": "Josué Pavão",
+    "maquina": "BUNCHER NF 02",
+    "maquina_kpi": "BUNCHER NF 02",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Elétrica",
+    "prioridade": "MÉDIA",
+    "componente": "Bobinador",
+    "sintomas": "Teste",
+    "observacao_abertura": "",
+    "imagens_abertura": [],
+    "manutentores": [
+      "ROMULO",
+      "FELIPE",
+      "DANIEL"
+    ],
+    "numero_manutentores": 3,
+    "acao_preventiva": "Não",
+    "turno_abertura": 2,
+    "criada_em": "2026-12-18T15:49:54-04:00",
+    "atualizada_em": "2026-12-18T15:58:16-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-18T15:49:54-04:00",
+        "usuario": "Josué"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T15:54:48-04:00",
+        "manutentor": "ROMULO",
+        "turno": 2,
+        "observacao": ""
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T15:55:24-04:00",
+        "manutentor": "FELIPE",
+        "turno": 2,
+        "observacao": ""
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T15:55:48-04:00",
+        "manutentor": "DANIEL",
+        "turno": 2,
+        "observacao": ""
+      },
+      {
+        "tipo": "passagem_turno",
+        "em": "2026-12-18T15:56:37-04:00",
+        "manutentor": "ROMULO",
+        "nivel_responsavel": "manutentor",
+        "proximo_turno": "2º turno",
+        "observacao": "troca de tunro"
+      },
+      {
+        "tipo": "passagem_turno",
+        "em": "2026-12-18T15:58:16-04:00",
+        "manutentor": "FELIPE",
+        "nivel_responsavel": "manutentor",
+        "proximo_turno": "3º turno",
+        "observacao": "finalizando"
+      }
+    ],
+    "tempos": {
+      "espera_inicial_min": 5,
+      "espera_entre_turnos_min": 0,
+      "atuacao_min": 4,
+      "total_min": 9,
+      "encerrada": false,
+      "calculado_em": "2026-12-18T15:58:16-04:00"
+    },
+    "atendimentos": [
+      {
+        "manutentor": "ROMULO",
+        "status": "passado",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "15:54",
+        "data_fim": "2026-12-18",
+        "hora_fim": "15:56",
+        "turno_inicio": 2,
+        "observacao_inicio": "",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "proximo_turno": "2º turno",
+        "observacao_passagem": "troca de tunro"
+      },
+      {
+        "manutentor": "FELIPE",
+        "status": "passado",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "15:55",
+        "data_fim": "2026-12-18",
+        "hora_fim": "15:58",
+        "turno_inicio": 2,
+        "observacao_inicio": "",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "proximo_turno": "3º turno",
+        "observacao_passagem": "finalizando"
+      },
+      {
+        "manutentor": "DANIEL",
+        "status": "em_andamento",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "15:55",
+        "data_fim": null,
+        "hora_fim": null,
+        "turno_inicio": 2,
+        "observacao_inicio": "",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true
+      }
+    ],
+    "manutentor": "ROMULO",
+    "data_inicio": "2026-12-18",
+    "hora_inicio": "15:54",
+    "proximo_turno": "3º turno"
+  }
+]

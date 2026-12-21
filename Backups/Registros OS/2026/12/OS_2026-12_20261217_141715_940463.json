@@ -1,0 +1,57 @@
+[
+  {
+    "id": "OS 01",
+    "numero": 1,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "09:32",
+    "solicitante": "Josué",
+    "maquina": "Extrusora 75 Alfa",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "Alta",
+    "componente": "Bobinador",
+    "sintomas": "Falha ao ligar",
+    "observacao_abertura": "",
+    "criada_em": "2026-12-17T09:33:10-04:00",
+    "manutentor": "Ivan",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "09:33",
+    "data_fechamento": "2026-12-17",
+    "hora_fechamento": "09:33",
+    "atuacao": "religado motor",
+    "acao_preventiva": "Não",
+    "observacao_fechamento": ""
+  },
+  {
+    "id": "OS 02",
+    "numero": 2,
+    "status": "aberta",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "11:39",
+    "solicitante": "Paulo",
+    "maquina": "ESTANHADEIRA 01",
+    "maquina_kpi": "ESTANHADEIRA 01",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "ALTA",
+    "componente": "Enfustador",
+    "sintomas": "Teste",
+    "observacao_abertura": "",
+    "manutentores": [],
+    "numero_manutentores": 0,
+    "acao_preventiva": "Não",
+    "turno_abertura": 1,
+    "criada_em": "2026-12-17T11:41:29-04:00",
+    "atualizada_em": "2026-12-17T11:41:29-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-17T11:41:29-04:00",
+        "usuario": "Paulo"
+      }
+    ]
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "OS 01",
+    "numero": 1,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "09:32",
+    "solicitante": "Josué",
+    "maquina": "Extrusora 75 Alfa",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "Alta",
+    "componente": "Bobinador",
+    "sintomas": "Falha ao ligar",
+    "observacao_abertura": "",
+    "criada_em": "2026-12-17T09:33:10-04:00",
+    "manutentor": "Ivan",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "09:33",
+    "data_fechamento": "2026-12-17",
+    "hora_fechamento": "09:33",
+    "atuacao": "religado motor",
+    "acao_preventiva": "Não",
+    "observacao_fechamento": ""
+  },
+  {
+    "id": "OS 02",
+    "numero": 2,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "11:39",
+    "solicitante": "Paulo",
+    "maquina": "ESTANHADEIRA 01",
+    "maquina_kpi": "ESTANHADEIRA 01",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "ALTA",
+    "componente": "Enfustador",
+    "sintomas": "Teste",
+    "observacao_abertura": "",
+    "manutentores": [
+      "IVAN COLARES",
+      "JOÃO"
+    ],
+    "numero_manutentores": 2,
+    "acao_preventiva": "Não",
+    "turno_abertura": 1,
+    "criada_em": "2026-12-17T11:41:29-04:00",
+    "atualizada_em": "2026-12-17T14:45:24-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-17T11:41:29-04:00",
+        "usuario": "Paulo"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-17T14:17:15-04:00",
+        "manutentor": "IVAN COLARES",
+        "turno": 2,
+        "observacao": "Inicial"
+      },
+      {
+        "tipo": "passagem_turno",
+        "em": "2026-12-17T14:28:41-04:00",
+        "manutentor": "IVAN COLARES",
+        "nivel_responsavel": "manutentor",
+        "proximo_turno": "2º turno",
+        "observacao": "Finalizou o turno"
+      },
+      {
+        "tipo": "retomada",
+        "em": "2026-12-17T14:45:00-04:00",
+        "manutentor": "JOÃO",
+        "turno": 2,
+        "observacao": "Continuidade"
+      },
+      {
+        "tipo": "baixa",
+        "em": "2026-12-17T14:45:24-04:00",
+        "manutentor": "JOÃO",
+        "nivel_responsavel": "manutentor",
+        "atuacao": "Finalização",
+        "observacao": ""
+      }
+    ],
+    "atendimentos": [
+      {
+        "manutentor": "IVAN COLARES",
+        "status": "passado",
+        "data_inicio": "2026-12-17",
+        "hora_inicio": "14:17",
+        "data_fim": "2026-12-17",
+        "hora_fim": "14:28",
+        "turno_inicio": 2,
+        "observacao_inicio": "Inicial",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "proximo_turno": "2º turno",
+        "observacao_passagem": "Finalizou o turno"
+      },
+      {
+        "manutentor": "JOÃO",
+        "status": "concluido",
+        "data_inicio": "2026-12-17",
+        "hora_inicio": "14:45",
+        "data_fim": "2026-12-17",
+        "hora_fim": "14:45",
+        "turno_inicio": 2,
+        "observacao_inicio": "Continuidade",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "atuacao": "Finalização",
+        "observacao_fechamento": ""
+      }
+    ],
+    "manutentor": "IVAN COLARES",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "14:17",
+    "proximo_turno": "2º turno",
+    "data_fechamento": "2026-12-17",
+    "hora_fechamento": "14:45",
+    "atuacao": "Finalização",
+    "observacao_fechamento": ""
+  },
+  {
+    "id": "OS 04",
+    "numero": 4,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "15:08",
+    "solicitante": "josue",
+    "aberta_por": "josue",
+    "maquina": "EXT 75 ALFA",
+    "maquina_kpi": "EXT 75 ALFA",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Mecânica",
+    "prioridade": "MÉDIA",
+    "componente": "Enfustador",
+    "sintomas": "teste",
+    "observacao_abertura": "",
+    "manutentores": [
+      "IVAN COLARES"
+    ],
+    "numero_manutentores": 1,
+    "acao_preventiva": "Não",
+    "turno_abertura": 2,
+    "criada_em": "2026-12-17T15:08:50-04:00",
+    "atualizada_em": "2026-12-18T10:58:14-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-17T15:08:50-04:00",
+        "usuario": "josue"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T10:49:24-04:00",
+        "manutentor": "IVAN COLARES",
+        "turno": 1,
+        "observacao": ""
+      },
+      {
+        "tipo": "baixa",
+        "em": "2026-12-18T10:58:14-04:00",
+        "manutentor": "IVAN COLARES",
+        "nivel_responsavel": "manutentor",
+        "atuacao": "Tese",
+        "observacao": ""
+      }
+    ],
+    "atendimentos": [
+      {
+        "manutentor": "IVAN COLARES",
+        "status": "concluido",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "10:49",
+        "data_fim": "2026-12-18",
+        "hora_fim": "10:58",
+        "turno_inicio": 1,
+        "observacao_inicio": "",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "atuacao": "Tese",
+        "observacao_fechamento": ""
+      }
+    ],
+    "manutentor": "IVAN COLARES",
+    "data_inicio": "2026-12-18",
+    "hora_inicio": "10:49",
+    "data_fechamento": "2026-12-18",
+    "hora_fechamento": "10:58",
+    "atuacao": "Tese",
+    "observacao_fechamento": ""
+  },
+  {
+    "id": "OS 03",
+    "numero": 3,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "15:00",
+    "solicitante": "ivan",
+    "aberta_por": "ivan",
+    "maquina": "BUNCHER NF 01",
+    "maquina_kpi": "BUNCHER NF 01",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Elétrica",
+    "prioridade": "MÉDIA",
+    "componente": "Bobinador",
+    "sintomas": "teste",
+    "observacao_abertura": "",
+    "manutentores": [
+      "ELISON"
+    ],
+    "numero_manutentores": 1,
+    "acao_preventiva": "Não",
+    "turno_abertura": 2,
+    "criada_em": "2026-12-17T15:00:52-04:00",
+    "atualizada_em": "2026-12-18T10:59:11-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-17T15:00:52-04:00",
+        "usuario": "ivan"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T10:58:49-04:00",
+        "manutentor": "ELISON",
+        "turno": 1,
+        "observacao": ""
+      },
+      {
+        "tipo": "baixa",
+        "em": "2026-12-18T10:59:11-04:00",
+        "manutentor": "ELISON",
+        "nivel_responsavel": "manutentor",
+        "atuacao": "teste",
+        "observacao": ""
+      }
+    ],
+    "atendimentos": [
+      {
+        "manutentor": "ELISON",
+        "status": "concluido",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "10:58",
+        "data_fim": "2026-12-18",
+        "hora_fim": "10:59",
+        "turno_inicio": 1,
+        "observacao_inicio": "",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "atuacao": "teste",
+        "observacao_fechamento": ""
+      }
+    ],
+    "manutentor": "ELISON",
+    "data_inicio": "2026-12-18",
+    "hora_inicio": "10:58",
+    "data_fechamento": "2026-12-18",
+    "hora_fechamento": "10:59",
+    "atuacao": "teste",
+    "observacao_fechamento": ""
+  }
+]

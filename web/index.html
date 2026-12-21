@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="reicon-api-origin" content="">
+  <title>Reicon | Ordens de Serviço</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/reicon-logo-header.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Reicon Condutores Elétricos - Controle de manutenção">
+        <img class="brand-logo" src="./assets/reicon-logo-header.png" alt="Reicon 2 Zero">
+        <span class="brand-copy"><strong>CONDUTORES</strong><small>ELÉTRICOS</small></span>
+      </a>
+      <div class="topbar-actions"><div class="sync-indicator"><span>ARMAZENAMENTO LOCAL</span></div><span class="active-profile" id="activeProfileLabel" hidden></span><button class="logout-button" id="logoutButton" type="button" hidden>Sair</button></div>
+    </div>
+  </header>
+
+  <section class="page-shell" id="loginScreen">
+    <h1>Acesso ao sistema</h1>
+    <p>Entre com seu perfil autorizado para continuar.</p>
+    <button class="button button-primary" id="loginButton" type="button">Entrar</button>
+  </section>
+  <section class="page-shell" id="connectionScreen" role="status" hidden>
+    <h1>Servidor indisponível</h1>
+    <p>As informações não podem ser consultadas ou gravadas. Verifique a conexão e tente novamente.</p>
+    <button class="button button-primary" id="retryConnectionButton" type="button">Verificar conexão</button>
+  </section>
+  <main class="page-shell is-locked" id="appShell" inert>
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">OPERAÇÃO DA FÁBRICA <span id="currentDate"></span></p>
+        <h1>Manutenção Reicon</h1>
+        <p class="heading-note">Ordens de serviço, turnos e indicadores da fábrica.</p>
+      </div>
+    </section>
+
+    <nav class="main-tabs" role="tablist" aria-label="Áreas principais do sistema">
+      <button class="main-tab" id="mainTabMaintainer" type="button" role="tab" aria-selected="false" data-main-tab="maintainer">Manutentor</button>
+      <button class="main-tab" id="mainTabManagement" type="button" role="tab" aria-selected="false" data-main-tab="management">Gestão</button>
+      <button class="main-tab is-active" id="mainTabOpen" type="button" role="tab" aria-selected="true" data-main-tab="opening">Abertura de OS</button>
+      <button class="main-tab" id="mainTabIndicators" type="button" role="tab" aria-selected="false" data-main-tab="indicators">Indicadores</button>
+    </nav>
+
+    <section class="main-panel" id="mainPanelMaintainer" role="tabpanel" aria-labelledby="mainTabMaintainer" data-main-panel="maintainer" hidden>
+      <div class="section-toolbar">
+        <div><p class="eyebrow">FILA DE TRABALHO</p><h2>OS disponíveis para atendimento</h2><p class="logged-maintainer" id="loggedMaintainer" hidden></p></div>
+        <div class="queue-total"><strong id="maintainerQueueCount">0</strong><span>pendentes ou em andamento</span></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ORDEM</th><th>MÁQUINA / PROBLEMA</th><th>ABERTURA</th><th>TURNO</th><th>RESPONSÁVEIS</th><th>SITUAÇÃO</th><th class="action-heading">AÇÃO</th></tr></thead>
+          <tbody id="maintainerQueueBody"><tr><td colspan="7" class="empty-state">Carregando fila...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="storage-note">Assumir, passar para outro turno e dar baixa exigem o código de liberação individual.</p>
+    </section>
+
+    <section class="main-panel" id="mainPanelManagement" role="tabpanel" aria-labelledby="mainTabManagement" data-main-panel="management" hidden>
+      <section class="access-management" aria-labelledby="accessTitle">
+        <div><p class="eyebrow">CONTROLE DE ACESSO</p><h2 id="accessTitle">Pessoas e permissões</h2><p class="access-status" id="authStatusText">Carregando perfis...</p></div>
+        <div class="access-actions"><button class="button button-secondary" id="setupManagerPinButton" type="button">Cadastrar Gestor inicial</button><button class="button button-secondary" id="createManagerButton" type="button" hidden>Cadastrar gestor</button><button class="button button-primary" id="createProfileButton" type="button">Cadastrar pessoa</button></div>
+      </section>
+      <section class="work-area profile-area" aria-labelledby="profilesTitle">
+        <div class="section-toolbar"><div><p class="eyebrow">PERFIS DE ACESSO</p><h2 id="profilesTitle">Equipe cadastrada</h2></div><div class="profile-filters"><label><span class="sr-only">Especialidade</span><select id="profileSpecialtyFilter"><option value="">Todas as especialidades</option><option value="Mecânico">Mecânicos</option><option value="Eletricista">Eletricistas</option><option value="Predial">Predial</option></select></label><label class="search-box"><span aria-hidden="true">⌕</span><input id="profileSearchInput" type="search" placeholder="Buscar pessoa ou nível" autocomplete="off"><span class="sr-only">Buscar perfis</span></label></div></div>
+        <div class="table-scroll"><table><thead><tr><th>NOME</th><th>NÍVEL</th><th>ESPECIALIDADE</th><th>CREDENCIAL</th><th>ACESSOS</th><th>STATUS</th><th class="action-heading">AÇÃO</th></tr></thead><tbody id="profileTableBody"><tr><td colspan="7" class="empty-state">Carregando perfis...</td></tr></tbody></table></div>
+      </section>
+      <section class="work-area" aria-labelledby="historyTitle">
+        <div class="section-toolbar">
+          <div><p class="eyebrow">HISTÓRICO COMPLETO</p><h2 id="historyTitle">Ordens de serviço</h2></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar OS, máquina, serviço ou manutentor" autocomplete="off"><span class="sr-only">Buscar no histórico de OS</span></label>
+        </div>
+        <div class="list-controls">
+          <div class="filter-tabs" role="group" aria-label="Filtrar ordens por situação">
+            <button type="button" class="filter-tab is-active" data-filter="todas">Todas</button>
+            <button type="button" class="filter-tab" data-filter="aberta">Aguardando</button>
+            <button type="button" class="filter-tab" data-filter="aguardando_retomada">Passadas de turno</button>
+            <button type="button" class="filter-tab" data-filter="em_andamento">Em execução</button>
+            <button type="button" class="filter-tab" data-filter="fechada">Encerradas</button>
+          </div>
+          <span class="record-count" id="recordCount">0 registros</span>
+        </div>
+        <div class="table-scroll">
+          <table><thead><tr><th>ORDEM</th><th>MÁQUINA / PROBLEMA</th><th>ABERTURA</th><th>RESPONSÁVEIS</th><th>SITUAÇÃO</th><th class="action-heading">AÇÃO</th></tr></thead><tbody id="ordersTableBody"><tr><td colspan="6" class="empty-state">Carregando histórico...</td></tr></tbody></table>
+        </div>
+        <p class="storage-note"><span class="storage-symbol" aria-hidden="true">↳</span> Inclui OS abertas, passadas de turno e encerradas. O histórico permanece pesquisável.</p>
+      </section>
+    </section>
+
+    <section class="main-panel" id="mainPanelOpening" role="tabpanel" aria-labelledby="mainTabOpen" data-main-panel="opening">
+      <div class="opening-panel">
+        <div class="opening-copy"><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2>Abrir ordem de serviço</h2><p>Registre uma solicitação de manutenção.</p><button class="button button-primary" id="openOrderButton" type="button"><span aria-hidden="true">+</span> Abrir OS</button></div>
+      </div>
+      <section class="public-queue" aria-labelledby="publicQueueTitle">
+        <div class="section-toolbar"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2 id="publicQueueTitle">Ordens em aberto</h2></div><span class="record-count" id="publicQueueStatus" role="status">Carregando...</span></div>
+        <div class="table-scroll"><table><thead><tr><th>ORDEM</th><th>MÁQUINA</th><th>SOLICITANTE</th><th>ÁREA</th><th>ABERTURA</th><th>SITUAÇÃO</th><th>ATENDIMENTO</th><th>ESPERA ATUAL</th></tr></thead><tbody id="publicOrdersBody"><tr><td colspan="8" class="empty-state">Carregando ordens...</td></tr></tbody></table></div>
+      </section>
+      <section class="work-area order-lookup" aria-labelledby="orderLookupTitle">
+        <div class="section-toolbar"><div><p class="eyebrow">CONSULTA E RELATÓRIOS</p><h2 id="orderLookupTitle">Consultar ordens de serviço</h2><p class="lookup-hint">Gestores, Supervisores e Manutentores podem pesquisar OS abertas e encerradas. Entre com seu perfil para consultar.</p></div></div>
+        <form id="orderLookupForm" class="order-lookup-form">
+          <label class="search-box" for="orderLookupInput"><span aria-hidden="true">⌕</span><input id="orderLookupInput" type="search" maxlength="160" placeholder="Número da OS, máquina, problema ou manutentor" autocomplete="off"></label>
+          <button class="button button-primary" type="submit">Pesquisar</button>
+        </form>
+        <p class="record-count lookup-status" id="orderLookupStatus" role="status">Informe um termo para pesquisar.</p>
+        <div class="table-scroll"><table><thead><tr><th>ORDEM</th><th>MÁQUINA / PROBLEMA</th><th>ABERTURA</th><th>SITUAÇÃO</th><th class="action-heading">CONSULTA</th></tr></thead><tbody id="orderLookupBody"><tr><td colspan="5" class="empty-state">Nenhuma pesquisa realizada.</td></tr></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="main-panel" id="mainPanelIndicators" role="tabpanel" aria-labelledby="mainTabIndicators" data-main-panel="indicators" hidden>
+      <div class="indicator-period-bar"><div><p class="eyebrow">PAINEL DE MANUTENÇÃO</p><h2>Indicadores</h2></div><div class="period-controls"><span class="live-status" id="liveStatus" role="status" aria-live="off">Atualização automática a cada 30 s</span><label class="period-field" for="kpiMonthInput"><span>COMPETÊNCIA</span><input id="kpiMonthInput" type="month"></label></div></div>
+    <section id="workerIndicators" hidden aria-label="Indicadores do manutentor">
+      <div class="section-toolbar"><div><p class="eyebrow">DESEMPENHO INDIVIDUAL</p><h2 id="workerIndicatorName"></h2></div></div>
+      <div class="metrics worker-metrics">
+        <div class="metric"><span class="metric-label">MINHAS OS NO PERÍODO</span><strong id="workerOrders">—</strong></div>
+        <div class="metric"><span class="metric-label">MINHA CHEGADA MÉDIA</span><strong id="workerResponse">—</strong></div>
+        <div class="metric"><span class="metric-label">MINHA ATUAÇÃO MÉDIA</span><strong id="workerExecution">—</strong></div>
+        <div class="metric"><span class="metric-label">MINHA UTILIZAÇÃO</span><strong id="workerUtilization">—</strong></div>
+        <div class="metric"><span class="metric-label">MINHAS HORAS OCUPADAS</span><strong id="workerHours">—</strong></div>
+      </div>
+      <div class="section-toolbar"><div><p class="eyebrow">DESEMPENHO GERAL</p><h2>Equipe</h2></div></div>
+      <div class="metrics worker-metrics">
+        <div class="metric"><span class="metric-label">OS NO PERÍODO</span><strong id="workerTeamOrders">—</strong></div>
+        <div class="metric"><span class="metric-label">OS ENCERRADAS</span><strong id="workerTeamClosed">—</strong></div>
+        <div class="metric"><span class="metric-label">UTILIZAÇÃO DA EQUIPE</span><strong id="workerTeamUtilization">—</strong></div>
+      </div>
+      <div class="chart-board">
+        <div class="analysis-block"><h3>Tempos médios da equipe por mês</h3><div id="workerChartTimes" class="chart-box"></div></div>
+        <div class="analysis-block"><h3>Minha utilização por mês</h3><div id="workerChartUtilization" class="chart-box"></div></div>
+      </div>
+      <div class="analysis-block"><h3>Índice de parada mensal / meta</h3><div id="workerMonthlyChart" class="monthly-chart"></div><div class="table-scroll"><table class="report-table"><thead><tr><th>MÊS</th><th>ÍNDICE DE PARADA</th><th>META</th><th>SITUAÇÃO</th></tr></thead><tbody id="workerMonthlyTargetBody"></tbody></table></div></div>
+    </section>
+    <section class="metrics" aria-label="Indicadores de manutenção">
+      <div class="metric"><span class="metric-label">OS ABERTAS NO PERÍODO</span><strong id="openCount">0</strong><span class="metric-caption">por data de abertura</span></div>
+      <div class="metric"><span class="metric-label">PENDENTES AGORA</span><strong id="progressCount">0</strong><span class="metric-caption">aguardando ou execução</span></div>
+      <div class="metric"><span class="metric-label">ENCERRADAS NO PERÍODO</span><strong id="closedCount">0</strong><span class="metric-caption" id="closedMonthLabel">competência</span></div>
+      <div class="metric"><span class="metric-label">ÍNDICE DE PARADA</span><strong id="stopIndex">—</strong><span class="metric-caption">meta 5% · máquinas do indicador</span></div>
+      <div class="metric"><span class="metric-label">UTILIZAÇÃO DA EQUIPE</span><strong id="teamUtilization">—</strong><span class="metric-caption">OS + preventiva / disponível</span></div>
+      <div class="metric"><span class="metric-label">TEMPO MÉDIO DE CHEGADA</span><strong id="responseAverage">—</strong><span class="metric-caption">abertura até o 1º atendimento</span></div>
+      <div class="metric"><span class="metric-label">ESPERA ENTRE TURNOS</span><strong id="handoffAverage">—</strong><span class="metric-caption">média por OS · passagem até retomada</span></div>
+      <div class="metric"><span class="metric-label">TEMPO MÉDIO DE ATUAÇÃO</span><strong id="executionAverage">—</strong><span class="metric-caption">somente tempo efetivo do manutentor</span></div>
+      <div class="metric"><span class="metric-label">TEMPO MÉDIO ATÉ LIBERAR</span><strong id="cycleAverage">—</strong><span class="metric-caption">abertura até baixa (espera + atuação)</span></div>
+      <div class="metric"><span class="metric-label">HORAS DE MÁQUINA PARADA</span><strong id="stopHours">—</strong><span class="metric-caption">abertura até baixa · inclui OS abertas</span></div>
+      <div class="metric"><span class="metric-label">OS EM ESPERA AGORA</span><strong id="waitingNow">0</strong><span class="metric-caption" id="waitingNowCaption">sem OS aguardando</span></div>
+      <div class="metric"><span class="metric-label">REGISTROS A REVISAR</span><strong id="qualityCount">0</strong><span class="metric-caption">consistência de dados</span></div>
+    </section>
+
+    <section class="analysis-area" aria-labelledby="analysisTitle">
+      <div class="analysis-toolbar">
+        <div><p class="eyebrow">INDICADORES DO ARQUIVO BASE</p><h2 id="analysisTitle">Análise da manutenção</h2></div>
+        <div class="analysis-actions">
+          <button class="button button-secondary" id="schedulePreventiveButton" type="button">Programar preventiva</button>
+          <button class="button button-secondary" id="exportOrdersButton" type="button">Exportar histórico CSV</button>
+        </div>
+      </div>
+      <div class="analysis-tabs" role="tablist" aria-label="Painéis de indicadores">
+        <button class="analysis-tab is-active" type="button" role="tab" aria-selected="true" data-analysis-tab="overview">Visão geral</button>
+        <button class="analysis-tab" type="button" role="tab" aria-selected="false" data-analysis-tab="machines">Máquinas</button>
+        <button class="analysis-tab" type="button" role="tab" aria-selected="false" data-analysis-tab="shifts">Turnos</button>
+        <button class="analysis-tab" type="button" role="tab" aria-selected="false" data-analysis-tab="maintainers">Manutentores</button>
+        <button class="analysis-tab" type="button" role="tab" aria-selected="false" data-analysis-tab="preventives">Preventivas</button>
+        <button class="analysis-tab" type="button" role="tab" aria-selected="false" data-analysis-tab="quality">Qualidade e backups</button>
+      </div>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="overview">
+        <div class="chart-board">
+          <div class="analysis-block"><h3>OS abertas e encerradas por mês</h3><div id="chartOsMonthly" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Composição do tempo das OS (horas)</h3><div id="chartComposition" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Tempos médios por mês</h3><div id="chartAverageTimes" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Horas de máquina parada por mês</h3><div id="chartStopHours" class="chart-box"></div></div>
+          <div class="analysis-block chart-wide"><h3 id="dailyChartTitle">Movimento diário da competência</h3><div id="chartDaily" class="chart-box"></div></div>
+        </div>
+        <div class="analysis-grid">
+          <div class="analysis-block">
+            <h3>Evolução mensal</h3>
+            <div id="managementMonthlyChart" class="monthly-chart"></div>
+            <div class="table-scroll"><table class="report-table"><thead><tr><th>MÊS</th><th>OS</th><th>OS COM PARADA</th><th>HORAS PARADAS</th><th>ÍNDICE / META</th><th>BAIXADAS</th></tr></thead><tbody id="monthlyKpiBody"></tbody></table></div>
+          </div>
+          <div class="analysis-block recommendation-block">
+            <h3>Pontos de atenção</h3>
+            <ul id="recommendationsList" class="recommendation-list"><li>Carregando indicadores...</li></ul>
+          </div>
+          <div class="analysis-block">
+            <h3>OS com maior espera</h3>
+            <div class="table-scroll"><table class="report-table"><thead><tr><th>OS</th><th>MÁQUINA</th><th>PRIORIDADE</th><th>ESPERA</th></tr></thead><tbody id="topWaitBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="machines" hidden>
+        <div class="chart-board">
+          <div class="analysis-block chart-wide"><h3>Pareto · horas paradas por máquina</h3><div id="chartPareto" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Índice de parada por máquina</h3><div id="chartMachineIndex" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Chegada e atuação médias por máquina</h3><div id="chartMachineTimes" class="chart-box"></div></div>
+        </div>
+        <div class="analysis-block">
+          <h3>Ranking de máquinas</h3>
+          <div class="table-scroll"><table class="report-table"><thead><tr><th>MÁQUINA</th><th>OS</th><th>OS COM PARADA</th><th>HORAS PARADAS</th><th>% DO TOTAL</th><th>% ACUMULADO</th><th>ÍNDICE</th><th>DISPONIBILIDADE</th><th>ATUAÇÃO MÉDIA</th><th>CHEGADA MÉDIA</th><th>OS / MÊS</th><th>% ALTA</th><th>SITUAÇÃO</th></tr></thead><tbody id="machineRankingBody"></tbody></table></div>
+        </div>
+        <div class="analysis-block heatmap-block">
+          <h3>Mapa de calor · horas paradas por mês</h3>
+          <div class="table-scroll"><table class="report-table heatmap-table"><thead><tr><th>MÁQUINA</th><th>JAN</th><th>FEV</th><th>MAR</th><th>ABR</th><th>MAI</th><th>JUN</th><th>JUL</th><th>AGO</th><th>SET</th><th>OUT</th><th>NOV</th><th>DEZ</th></tr></thead><tbody id="machineHeatmapBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="shifts" hidden>
+        <div class="chart-board">
+          <div class="analysis-block"><h3>OS por turno de abertura</h3><div id="chartShiftOs" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Índice de parada por turno</h3><div id="chartShiftIndex" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Tempos médios por turno</h3><div id="chartShiftTimes" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Ciclo anterior × novo (OS por turno)</h3><div id="chartCycle" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>OS por dia da semana</h3><div id="chartWeekday" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>OS por hora de abertura</h3><div id="chartHours" class="chart-box"></div></div>
+        </div>
+        <div class="analysis-block">
+          <h3>Indicadores por turno</h3>
+          <div class="table-scroll"><table class="report-table"><thead><tr><th>TURNO</th><th>OS</th><th>% OS</th><th>OS COM PARADA</th><th>HORAS PARADAS</th><th>HORAS DISPONÍVEIS</th><th>ÍNDICE</th><th>CHEGADA MÉDIA</th><th>ATUAÇÃO MÉDIA</th><th>% ALTA</th></tr></thead><tbody id="shiftSummaryBody"></tbody></table></div>
+        </div>
+        <div class="analysis-grid">
+          <div class="analysis-block"><h3>OS por dia da semana</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>DIA</th><th>TOTAL</th><th>1º TURNO</th><th>2º TURNO</th><th>3º TURNO</th><th>MÉDIA / DIA</th></tr></thead><tbody id="weekdaySummaryBody"></tbody></table></div></div>
+          <div class="analysis-block"><h3>Picos por hora de abertura</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>HORA</th><th>OS</th><th>TURNO(S)</th></tr></thead><tbody id="hourSummaryBody"></tbody></table></div></div>
+        </div>
+        <div class="analysis-grid">
+          <div class="analysis-block"><h3>Evolução mensal por turno</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>MÊS</th><th>OS 1º</th><th>OS 2º</th><th>OS 3º</th><th>ÍNDICE 1º</th><th>ÍNDICE 2º</th><th>ÍNDICE 3º</th><th>ÍNDICE GERAL</th><th>META</th></tr></thead><tbody id="shiftMonthlyBody"></tbody></table></div></div>
+          <div class="analysis-block"><h3>Comparativo de ciclos</h3><p class="panel-summary" id="cycleEffectiveDate"></p><div class="table-scroll"><table class="report-table"><thead><tr><th>CICLO</th><th>TURNO</th><th>HORÁRIO</th><th>OS</th><th>PARADAS</th><th>ÍNDICE</th><th>CHEGADA MÉDIA</th></tr></thead><tbody id="cycleComparisonBody"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="maintainers" hidden>
+        <div class="chart-board">
+          <div class="analysis-block"><h3>Chegada e atuação médias por manutentor</h3><div id="chartMaintainerTimes" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Utilização × ociosidade</h3><div id="chartMaintainerUtilization" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>OS atendidas por manutentor</h3><div id="chartMaintainerOs" class="chart-box"></div></div>
+          <div class="analysis-block"><h3>Horas ocupadas: OS × preventiva</h3><div id="chartMaintainerHours" class="chart-box"></div></div>
+        </div>
+        <div class="analysis-block">
+          <h3>Comparativo de manutentores</h3>
+          <div class="table-scroll"><table class="report-table"><thead><tr><th>MANUTENTOR</th><th>FUNÇÃO</th><th>OS</th><th>OS POR TURNO</th><th>CHEGADA MÉDIA</th><th>ATUAÇÃO MÉDIA</th><th>APROVEITAMENTO</th><th>HORAS DISPONÍVEIS</th><th>HORAS OCUPADAS</th><th>UTILIZAÇÃO</th><th>OCIOSIDADE</th></tr></thead><tbody id="maintainerSummaryBody"></tbody></table></div>
+        </div>
+        <div class="analysis-block maintainer-detail-block">
+          <label class="maintainer-filter" for="maintainerDetailSelect"><span>FICHA INDIVIDUAL</span><select id="maintainerDetailSelect"></select></label>
+          <div class="analysis-grid">
+            <div class="analysis-block"><h3>Top 5 · maior tempo de chegada</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>OS</th><th>MÁQUINA</th><th>PRIORIDADE</th><th>TEMPO</th></tr></thead><tbody id="maintainerWaitTopBody"></tbody></table></div></div>
+            <div class="analysis-block"><h3>Top 5 · maior tempo de atuação</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>OS</th><th>MÁQUINA</th><th>PRIORIDADE</th><th>TEMPO</th></tr></thead><tbody id="maintainerExecutionTopBody"></tbody></table></div></div>
+          </div>
+        </div>
+        <div class="analysis-block heatmap-block">
+          <h3>Utilização mensal por manutentor</h3>
+          <div class="table-scroll"><table class="report-table heatmap-table"><thead><tr><th>MANUTENTOR</th><th>JAN</th><th>FEV</th><th>MAR</th><th>ABR</th><th>MAI</th><th>JUN</th><th>JUL</th><th>AGO</th><th>SET</th><th>OUT</th><th>NOV</th><th>DEZ</th></tr></thead><tbody id="maintainerHeatmapBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="preventives" hidden>
+        <div class="analysis-block"><h3>Preventivas por mês (horas líquidas)</h3><div id="chartPreventives" class="chart-box"></div></div>
+        <div class="analysis-block">
+          <h3>Preventivas programadas</h3>
+          <p class="panel-summary" id="preventiveSummary">0 atividades · 0 horas líquidas</p>
+          <div class="table-scroll"><table class="report-table"><thead><tr><th>NÚMERO</th><th>ATIVIDADE</th><th>MÁQUINA / ÁREA</th><th>INÍCIO</th><th>TÉRMINO</th><th>EXECUTORES</th><th>HORAS LÍQUIDAS</th><th>OBSERVAÇÃO</th></tr></thead><tbody id="preventiveTableBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="analysis-panel" role="tabpanel" data-analysis-panel="quality" hidden>
+        <div class="analysis-block"><h3>Registros a revisar por tipo</h3><div id="chartQuality" class="chart-box"></div></div>
+        <div class="analysis-grid">
+          <div class="analysis-block">
+            <h3>Registros a revisar</h3>
+            <div class="table-scroll"><table class="report-table"><thead><tr><th>OS</th><th>VERIFICAÇÃO</th></tr></thead><tbody id="qualityTableBody"></tbody></table></div>
+          </div>
+          <div class="analysis-block">
+            <h3>Backups disponíveis</h3>
+            <div class="table-scroll"><table class="report-table"><thead><tr><th>ARQUIVO</th><th>TAMANHO</th><th>DATA</th></tr></thead><tbody id="backupTableBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </section>
+    </section>
+    </section>
+  </main>
+
+  <dialog id="orderDialog" class="dialog">
+    <section class="dialog-panel" aria-labelledby="dialogTitle">
+      <div class="dialog-heading">
+        <div><p class="eyebrow" id="dialogEyebrow">NOVA SOLICITAÇÃO</p><h2 id="dialogTitle">Abrir ordem de serviço</h2></div>
+        <button class="close-button" id="closeDialogButton" type="button" aria-label="Fechar janela">×</button>
+      </div>
+      <form id="dialogForm"></form>
+    </section>
+  </dialog>
+
+  <dialog id="confirmationDialog" class="dialog">
+    <section class="dialog-panel" aria-labelledby="confirmationTitle">
+      <div class="dialog-heading"><div><p class="eyebrow">CONFIRMAÇÃO DE ACESSO</p><h2 id="confirmationTitle">Confirmar alteração</h2></div></div>
+      <form id="confirmationForm">
+        <div class="form-grid"><div class="field field-full"><label for="confirmationCode">Senha ou código pessoal *</label><input id="confirmationCode" type="password" inputmode="numeric" autocomplete="off" minlength="3" maxlength="12" required></div></div>
+        <div class="form-actions"><button class="button button-secondary" id="cancelConfirmation" type="button">Cancelar</button><button class="button button-primary" type="submit">Confirmar</button></div>
+      </form>
+    </section>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

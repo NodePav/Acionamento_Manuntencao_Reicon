@@ -1,0 +1,66 @@
+[
+  {
+    "id": "OS 05",
+    "numero": 5,
+    "status": "em_andamento",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-18",
+    "hora_abertura": "11:29",
+    "solicitante": "Josué",
+    "aberta_por": "Josué Pavão",
+    "maquina": "TREFILA PRIMARIA",
+    "maquina_kpi": "TREFILA PRIMARIA",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Elétrica",
+    "prioridade": "MÉDIA",
+    "componente": "Enfustador",
+    "sintomas": "teste",
+    "observacao_abertura": "",
+    "imagens_abertura": [
+      {
+        "nome": "Captura de tela 2026-12-18 112926.png",
+        "arquivo": "Registros OS/2026/12/Imagens/OS_05_abertura_01.jpg"
+      }
+    ],
+    "manutentores": [
+      "IVAN COLARES"
+    ],
+    "numero_manutentores": 1,
+    "acao_preventiva": "Não",
+    "turno_abertura": 1,
+    "criada_em": "2026-12-18T11:30:02-04:00",
+    "atualizada_em": "2026-12-18T14:43:23-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-18T11:30:02-04:00",
+        "usuario": "Josué"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-18T14:43:23-04:00",
+        "manutentor": "IVAN COLARES",
+        "turno": 2,
+        "observacao": "teste"
+      }
+    ],
+    "atendimentos": [
+      {
+        "manutentor": "IVAN COLARES",
+        "status": "em_andamento",
+        "data_inicio": "2026-12-18",
+        "hora_inicio": "14:43",
+        "data_fim": null,
+        "hora_fim": null,
+        "turno_inicio": 2,
+        "observacao_inicio": "teste",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true
+      }
+    ],
+    "manutentor": "IVAN COLARES",
+    "data_inicio": "2026-12-18",
+    "hora_inicio": "14:43"
+  }
+]

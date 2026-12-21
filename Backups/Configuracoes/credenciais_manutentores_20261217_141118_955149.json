@@ -1,0 +1,32 @@
+{
+  "manutentores": {},
+  "perfis": {
+    "JOSUÉ PAVÃO": {
+      "nome": "Josué Pavão",
+      "nivel": "gestor",
+      "permissoes": [
+        "view_queue",
+        "view_history",
+        "view_indicators",
+        "view_management",
+        "view_backups",
+        "open_os",
+        "assume_os",
+        "handoff_os",
+        "close_os",
+        "schedule_preventives",
+        "register_people",
+        "manage_profiles",
+        "delete_profiles"
+      ],
+      "pin_hash": {
+        "algorithm": "pbkdf2_sha256",
+        "iterations": 310000,
+        "salt": "KN4C5iKOfXjExPeEQ8a8cg==",
+        "digest": "aRZXdTmJHyNbvWpRKf7b2I4/pZqtOebV8fCGOmuZ0nk="
+      },
+      "ativo": true,
+      "cadastrado_em": "2026-12-17T13:45:20-04:00"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "origem": "Arquivo Base/Indice_de_Maquina_Parada_Manutencao_2027.xlsx",
+  "ano_referencia": 2027,
+  "meta_indice_parada": 0.05,
+  "jornada_padrao_horas_dia": 8,
+  "sabado_dia_util": false,
+  "limite_atuacao_valida_horas": 24,
+  "limite_chegada_valida_horas": 240,
+  "filtro_parada": "Todas",
+  "capacidade_cadastro_manutentores": 30,
+  "feriados": [],
+  "turnos_abertura": [
+    { "id": 1, "nome": "1º turno", "inicio": "06:00" },
+    { "id": 2, "nome": "2º turno", "inicio": "13:22" },
+    { "id": 3, "nome": "3º turno", "inicio": "22:40" }
+  ],
+  "turnos": [
+    { "id": 1, "nome": "1º turno", "inicio": "06:00", "fim": "15:24", "horas_dia": 9.4, "dias_semana": [1, 2, 3, 4, 5] },
+    { "id": 2, "nome": "2º turno", "inicio": "13:22", "fim": "22:40", "horas_dia": 9.3, "dias_semana": [0, 1, 2, 3, 4] },
+    { "id": 3, "nome": "3º turno", "inicio": "22:40", "fim": "07:01", "horas_dia": 8.35, "dias_semana": [1, 2, 3, 4, 5] },
+    { "id": "administrativo", "nome": "Administrativo", "inicio": "07:00", "fim": "16:24", "horas_dia": 9.4, "dias_semana": [0, 1, 2, 3, 4] }
+  ],
+  "manutentores": [
+    { "nome": "DANIEL", "funcao": "Eletricista", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+    { "nome": "ELISON", "funcao": "Mecânico", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": ["administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo"] },
+    { "nome": "FELIPE", "funcao": "Eletricista", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+    { "nome": "IVAN", "funcao": "Eletricista", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": ["administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo", "administrativo"] },
+    { "nome": "JOÃO", "funcao": "Mecânico", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+    { "nome": "ROMULO", "funcao": "Mecânico", "ativo_meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "turno_meses": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] }
+  ],
+  "aliases_maquinas": {
+    "EXTRUSORA 75 ALFA": "EXT 75 ALFA",
+    "EXTRUSORA 75 CHINESA": "EXT 75 CHINESA",
+    "EXTRUSORA 90 ALFA": "EXT 90 ALFA",
+    "EXTRUSORA 90 CHINESA": "EXT 90 CHINESA",
+    "EXT75 ALFA": "EXT 75 ALFA",
+    "EXT75 CHINESA": "EXT 75 CHINESA",
+    "EXT90 ALFA": "EXT 90 ALFA",
+    "EXT90 CHINESA": "EXT 90 CHINESA"
+  },
+  "maquinas_no_indicador": [
+    "TREFILA 08 FIOS", "TREFILA 16 FIOS", "BUNCHER BRN", "BUNCHER NF 01", "BUNCHER NF 02",
+    "REPASSE CHINESA", "REPASSE BOX", "ESTANHADEIRA 01", "ESTANHADEIRA 02", "ESTANHADEIRA 03",
+    "EXT 75 ALFA", "EXT 75 CHINESA", "EXT 90 ALFA", "EXT 90 CHINESA"
+  ],
+  "maquinas_fora_indicador": [
+    "BALANÇA", "BEBEDOURO", "ENCERADEIRA DE PISO", "ESTUFA", "LAB. QUALIDADE", "LAB. UP-CASTING",
+    "LAV. DE GASES", "LIMPA PISO", "MEDIDOR DE RESISTENCIA", "PARAFUSADEIRA", "PLATAFORMA QUALIDADE",
+    "PONTE DE KELVIN", "PREDIAL", "RAIPOT", "RELAGIO", "TREFILA PRIMARIA", "UP-CAST", "VENTILADOR"
+  ]
+}

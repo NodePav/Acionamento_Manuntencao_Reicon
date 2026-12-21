@@ -1,0 +1,27 @@
+[
+  {
+    "id": "OS 01",
+    "numero": 1,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "09:32",
+    "solicitante": "Josué",
+    "maquina": "Extrusora 75 Alfa",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "Alta",
+    "componente": "Bobinador",
+    "sintomas": "Falha ao ligar",
+    "observacao_abertura": "",
+    "criada_em": "2026-12-17T09:33:10-04:00",
+    "manutentor": "Ivan",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "09:33",
+    "data_fechamento": "2026-12-17",
+    "hora_fechamento": "09:33",
+    "atuacao": "religado motor",
+    "acao_preventiva": "Não",
+    "observacao_fechamento": ""
+  }
+]

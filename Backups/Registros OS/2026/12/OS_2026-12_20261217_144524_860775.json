@@ -1,0 +1,114 @@
+[
+  {
+    "id": "OS 01",
+    "numero": 1,
+    "status": "fechada",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "09:32",
+    "solicitante": "Josué",
+    "maquina": "Extrusora 75 Alfa",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "Alta",
+    "componente": "Bobinador",
+    "sintomas": "Falha ao ligar",
+    "observacao_abertura": "",
+    "criada_em": "2026-12-17T09:33:10-04:00",
+    "manutentor": "Ivan",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "09:33",
+    "data_fechamento": "2026-12-17",
+    "hora_fechamento": "09:33",
+    "atuacao": "religado motor",
+    "acao_preventiva": "Não",
+    "observacao_fechamento": ""
+  },
+  {
+    "id": "OS 02",
+    "numero": 2,
+    "status": "em_andamento",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-17",
+    "hora_abertura": "11:39",
+    "solicitante": "Paulo",
+    "maquina": "ESTANHADEIRA 01",
+    "maquina_kpi": "ESTANHADEIRA 01",
+    "parada": "Sim",
+    "tipo_manutencao": "Corretiva",
+    "prioridade": "ALTA",
+    "componente": "Enfustador",
+    "sintomas": "Teste",
+    "observacao_abertura": "",
+    "manutentores": [
+      "IVAN COLARES",
+      "JOÃO"
+    ],
+    "numero_manutentores": 2,
+    "acao_preventiva": "Não",
+    "turno_abertura": 1,
+    "criada_em": "2026-12-17T11:41:29-04:00",
+    "atualizada_em": "2026-12-17T14:45:00-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-17T11:41:29-04:00",
+        "usuario": "Paulo"
+      },
+      {
+        "tipo": "inicio_atendimento",
+        "em": "2026-12-17T14:17:15-04:00",
+        "manutentor": "IVAN COLARES",
+        "turno": 2,
+        "observacao": "Inicial"
+      },
+      {
+        "tipo": "passagem_turno",
+        "em": "2026-12-17T14:28:41-04:00",
+        "manutentor": "IVAN COLARES",
+        "nivel_responsavel": "manutentor",
+        "proximo_turno": "2º turno",
+        "observacao": "Finalizou o turno"
+      },
+      {
+        "tipo": "retomada",
+        "em": "2026-12-17T14:45:00-04:00",
+        "manutentor": "JOÃO",
+        "turno": 2,
+        "observacao": "Continuidade"
+      }
+    ],
+    "atendimentos": [
+      {
+        "manutentor": "IVAN COLARES",
+        "status": "passado",
+        "data_inicio": "2026-12-17",
+        "hora_inicio": "14:17",
+        "data_fim": "2026-12-17",
+        "hora_fim": "14:28",
+        "turno_inicio": 2,
+        "observacao_inicio": "Inicial",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true,
+        "proximo_turno": "2º turno",
+        "observacao_passagem": "Finalizou o turno"
+      },
+      {
+        "manutentor": "JOÃO",
+        "status": "em_andamento",
+        "data_inicio": "2026-12-17",
+        "hora_inicio": "14:45",
+        "data_fim": null,
+        "hora_fim": null,
+        "turno_inicio": 2,
+        "observacao_inicio": "Continuidade",
+        "nivel_responsavel": "manutentor",
+        "atendimento_tecnico": true
+      }
+    ],
+    "manutentor": "IVAN COLARES",
+    "data_inicio": "2026-12-17",
+    "hora_inicio": "14:17",
+    "proximo_turno": "2º turno"
+  }
+]

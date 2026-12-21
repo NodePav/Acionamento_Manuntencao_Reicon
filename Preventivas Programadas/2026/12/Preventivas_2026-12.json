@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PV 001",
+    "numero": 1,
+    "status": "programada",
+    "mes": "2026-12",
+    "atividade": "Manutenção Preventiva",
+    "maquina_area": "Extrusora 75 Alfa",
+    "data_inicio": "2026-12-19",
+    "hora_inicio": "08:00",
+    "data_fim": "2026-12-19",
+    "hora_fim": "17:00",
+    "executores": [
+      "DANIEL",
+      "JOÃO",
+      "ROMULO"
+    ],
+    "programada_por": "Josué Pavão",
+    "desconto_intervalo_horas": 0.0,
+    "observacao": "",
+    "criada_em": "2026-12-18T14:46:24-04:00",
+    "eventos": [
+      {
+        "tipo": "programada",
+        "em": "2026-12-18T14:46:24-04:00"
+      }
+    ]
+  }
+]

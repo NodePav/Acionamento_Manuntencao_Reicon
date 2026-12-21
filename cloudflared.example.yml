@@ -1,0 +1,6 @@
+tunnel: 00000000-0000-0000-0000-000000000000
+credentials-file: 'C:\CaminhoProtegido\tunnel-credentials.json'
+ingress:
+  - hostname: app.example.com
+    service: http://127.0.0.1:8765
+  - service: http_status:404

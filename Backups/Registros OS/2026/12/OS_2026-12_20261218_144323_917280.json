@@ -1,0 +1,40 @@
+[
+  {
+    "id": "OS 05",
+    "numero": 5,
+    "status": "aberta",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-18",
+    "hora_abertura": "11:29",
+    "solicitante": "Josué",
+    "aberta_por": "Josué Pavão",
+    "maquina": "TREFILA PRIMARIA",
+    "maquina_kpi": "TREFILA PRIMARIA",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Elétrica",
+    "prioridade": "MÉDIA",
+    "componente": "Enfustador",
+    "sintomas": "teste",
+    "observacao_abertura": "",
+    "imagens_abertura": [
+      {
+        "nome": "Captura de tela 2026-12-18 112926.png",
+        "arquivo": "Registros OS/2026/12/Imagens/OS_05_abertura_01.jpg"
+      }
+    ],
+    "manutentores": [],
+    "numero_manutentores": 0,
+    "acao_preventiva": "Não",
+    "turno_abertura": 1,
+    "criada_em": "2026-12-18T11:30:02-04:00",
+    "atualizada_em": "2026-12-18T11:30:02-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-18T11:30:02-04:00",
+        "usuario": "Josué"
+      }
+    ]
+  }
+]

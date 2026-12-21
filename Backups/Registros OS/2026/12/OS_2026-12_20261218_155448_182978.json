@@ -1,0 +1,43 @@
+[
+  {
+    "id": "OS 06",
+    "numero": 6,
+    "status": "aberta",
+    "mes_abertura": "2026-12",
+    "data_abertura": "2026-12-18",
+    "hora_abertura": "15:49",
+    "solicitante": "Josué",
+    "aberta_por": "Josué Pavão",
+    "maquina": "BUNCHER NF 02",
+    "maquina_kpi": "BUNCHER NF 02",
+    "parada": "Não",
+    "tipo_manutencao": "Corretiva",
+    "natureza_manutencao": "Elétrica",
+    "prioridade": "MÉDIA",
+    "componente": "Bobinador",
+    "sintomas": "Teste",
+    "observacao_abertura": "",
+    "imagens_abertura": [],
+    "manutentores": [],
+    "numero_manutentores": 0,
+    "acao_preventiva": "Não",
+    "turno_abertura": 2,
+    "criada_em": "2026-12-18T15:49:54-04:00",
+    "atualizada_em": "2026-12-18T15:49:54-04:00",
+    "eventos": [
+      {
+        "tipo": "abertura",
+        "em": "2026-12-18T15:49:54-04:00",
+        "usuario": "Josué"
+      }
+    ],
+    "tempos": {
+      "espera_inicial_min": 1,
+      "espera_entre_turnos_min": null,
+      "atuacao_min": null,
+      "total_min": 1,
+      "encerrada": false,
+      "calculado_em": "2026-12-18T15:49:54-04:00"
+    }
+  }
+]
